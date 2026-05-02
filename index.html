@@ -1,0 +1,1176 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quedadas Salseras | Salsa Bachata Kizomba Dublin</title>
+    <meta name="description" content="The hottest Latin dance nights in Dublin. Salsa, Bachata & Kizomba classes and social dancing every Sunday at Lost Lane and Wigwam.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #E63946;
+            --primary-dark: #C1121F;
+            --accent: #F4A261;
+            --gold: #D4A574;
+            --dark: #0a0a0a;
+            --darker: #050505;
+            --card: #111111;
+            --card-hover: #1a1a1a;
+            --text: #f5f5f5;
+            --text-muted: #888888;
+            --success: #2A9D8F;
+            --border: rgba(255, 255, 255, 0.05);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--darker);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, .serif {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-weight: 700;
+        }
+
+        /* NAVIGATION */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(5, 5, 5, 0.85);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            transition: all 0.3s ease;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo::before { content: '💃'; font-size: 1.4rem; }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--text);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+            opacity: 0.9;
+        }
+
+        .nav-links a:hover, .nav-links a.active { color: var(--accent); opacity: 1; }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+
+        .nav-cta {
+            background: var(--primary);
+            color: white !important;
+            padding: 0.6rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 600 !important;
+        }
+
+        .nav-cta::after { display: none !important; }
+
+        .mobile-menu {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            z-index: 1001;
+        }
+
+        .mobile-menu span { width: 25px; height: 2px; background: var(--text); transition: 0.3s; }
+
+        /* HERO */
+        .hero {
+            min-height: 70vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            margin-top: 0;
+        }
+
+        .hero-full { min-height: 100vh; }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            background-size: cover;
+            background-position: center;
+            filter: brightness(0.4);
+        }
+
+        .hero-bg::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom, rgba(5,5,5,0.3), var(--darker));
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            padding: 2rem;
+            max-width: 900px;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(230, 57, 70, 0.2);
+            border: 1px solid var(--primary);
+            padding: 0.5rem 1.2rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 2rem;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, #fff 0%, var(--accent) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: fadeInUp 0.8s ease 0.2s both;
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            margin-bottom: 2.5rem;
+            animation: fadeInUp 0.8s ease 0.4s both;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 0.8s ease 0.6s both;
+        }
+
+        /* BUTTONS */
+        .btn {
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+            font-size: 1rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-family: inherit;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 10px 30px rgba(230, 57, 70, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 40px rgba(230, 57, 70, 0.4);
+            background: var(--primary-dark);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--text);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        .btn-large { padding: 1.2rem 3rem; font-size: 1.1rem; }
+
+        /* SECTIONS */
+        section {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-header h2 {
+            font-size: clamp(2rem, 5vw, 3rem);
+            margin-bottom: 1rem;
+            color: var(--text);
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .section-dark {
+            background: var(--dark);
+            max-width: 100%;
+            padding: 5rem 2rem;
+        }
+
+        .section-dark > div {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* CARDS */
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        }
+
+        /* COUNTDOWN */
+        .countdown-section {
+            background: var(--card);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            padding: 2.5rem 2rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        .countdown-container {
+            max-width: 800px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .countdown-item { text-align: center; position: relative; }
+
+        .countdown-item:not(:last-child)::after {
+            content: ':';
+            position: absolute;
+            right: -2rem;
+            top: 0;
+            font-size: 2rem;
+            color: var(--primary);
+            font-weight: 300;
+        }
+
+        .countdown-value {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--accent);
+            font-family: 'Playfair Display', serif;
+            line-height: 1;
+            display: block;
+        }
+
+        .countdown-label {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-top: 0.5rem;
+        }
+
+        /* PRICING */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .pricing-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 2.5rem;
+            position: relative;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .pricing-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .pricing-card:hover::before { opacity: 1; }
+
+        .pricing-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(230, 57, 70, 0.3);
+            box-shadow: 0 25px 80px rgba(0, 0, 0, 0.6);
+        }
+
+        .pricing-card.popular {
+            border-color: var(--primary);
+            background: linear-gradient(135deg, var(--card), rgba(230, 57, 70, 0.05));
+            transform: scale(1.05);
+        }
+
+        .pricing-card.popular:hover { transform: scale(1.05) translateY(-8px); }
+
+        .popular-badge {
+            position: absolute;
+            top: 0;
+            right: 2rem;
+            background: var(--primary);
+            color: white;
+            padding: 0.4rem 1.2rem;
+            border-radius: 0 0 12px 12px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .pricing-card h3 { font-size: 1.3rem; margin-bottom: 0.5rem; color: var(--text); }
+        .pricing-card .subtitle { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.5rem; }
+
+        .pricing-card .price {
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: var(--accent);
+            margin: 1rem 0;
+            font-family: 'Playfair Display', serif;
+            line-height: 1;
+        }
+
+        .pricing-features {
+            list-style: none;
+            margin: 2rem 0;
+            flex-grow: 1;
+        }
+
+        .pricing-features li {
+            padding: 0.7rem 0;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .pricing-features li::before {
+            content: '✓';
+            color: var(--success);
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        /* DEMO VIDEOS */
+        .demo-videos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .demo-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+
+        .demo-card:hover { transform: translateY(-5px); border-color: var(--primary); }
+
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            background: #000;
+        }
+
+        .video-container iframe, .video-container video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .demo-info { padding: 1.5rem; }
+        .demo-info h4 { margin-bottom: 0.5rem; color: var(--text); }
+        .demo-info p { color: var(--text-muted); font-size: 0.9rem; }
+
+        /* LOGIN */
+        .login-section {
+            max-width: 400px;
+            margin: 0 auto;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 3rem;
+        }
+
+        .login-tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 1rem;
+        }
+
+        .login-tab {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-family: inherit;
+            font-size: 1rem;
+            cursor: pointer;
+            padding: 0.5rem 1rem;
+            position: relative;
+        }
+
+        .login-tab.active { color: var(--accent); }
+        .login-tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: -1rem;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--primary);
+        }
+
+        /* NEWSLETTER */
+        .newsletter {
+            background: var(--card);
+            border-radius: 24px;
+            padding: 4rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid var(--border);
+        }
+
+        .newsletter::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(230, 57, 70, 0.1), transparent 70%);
+            animation: rotate 20s linear infinite;
+        }
+
+        .newsletter-content { position: relative; z-index: 2; }
+
+        .newsletter-form {
+            display: flex;
+            gap: 1rem;
+            max-width: 500px;
+            margin: 2rem auto 0;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .newsletter-form input {
+            flex: 1;
+            min-width: 250px;
+            padding: 1rem 1.5rem;
+            border-radius: 50px;
+            border: 1px solid var(--border);
+            background: rgba(0, 0, 0, 0.3);
+            color: var(--text);
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.3s;
+            font-family: inherit;
+        }
+
+        .newsletter-form input:focus { border-color: var(--primary); }
+
+        /* FOOTER */
+        footer {
+            background: var(--darker);
+            border-top: 1px solid var(--border);
+            padding: 4rem 2rem 2rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-brand h3 { font-size: 1.8rem; color: var(--primary); margin-bottom: 1rem; }
+        .footer-brand p { color: var(--text-muted); line-height: 1.7; margin-bottom: 1.5rem; }
+
+        .footer-links h4 { color: var(--text); margin-bottom: 1.5rem; font-size: 1.1rem; }
+        .footer-links ul { list-style: none; }
+        .footer-links li { margin-bottom: 0.8rem; }
+        .footer-links a { color: var(--text-muted); text-decoration: none; transition: color 0.3s; font-size: 0.95rem; }
+        .footer-links a:hover { color: var(--accent); }
+
+        .footer-bottom {
+            border-top: 1px solid var(--border);
+            padding-top: 2rem;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .social-links { display: flex; gap: 1rem; margin-top: 1.5rem; }
+        .social-links a {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: var(--card);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text);
+            text-decoration: none;
+            transition: all 0.3s;
+            border: 1px solid var(--border);
+        }
+
+        .social-links a:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+            border-color: var(--primary);
+            color: white;
+        }
+
+        /* STICKY CTA */
+        .sticky-cta {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            z-index: 999;
+            display: none;
+            animation: slideIn 0.5s ease;
+        }
+
+        .sticky-cta.visible { display: block; }
+
+        /* UTILITIES */
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s ease; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+        .text-center { text-align: center; }
+        .mt-2 { margin-top: 2rem; }
+        .mt-4 { margin-top: 4rem; }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            padding: 0.3rem 0.8rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .badge-primary {
+            background: rgba(230, 57, 70, 0.1);
+            color: var(--primary);
+            border: 1px solid rgba(230, 57, 70, 0.2);
+        }
+
+        /* ANIMATIONS */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+            40% { transform: translateX(-50%) translateY(-10px); }
+            60% { transform: translateX(-50%) translateY(-5px); }
+        }
+
+        @keyframes rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(100px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(230, 57, 70, 0.4); }
+            50% { box-shadow: 0 0 0 20px rgba(230, 57, 70, 0); }
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 968px) {
+            .nav-links { display: none; position: absolute; top: 100%; left: 0; right: 0; background: rgba(5, 5, 5, 0.98); flex-direction: column; padding: 2rem; gap: 1.5rem; border-top: 1px solid var(--border); }
+            .nav-links.active { display: flex; }
+            .mobile-menu { display: flex; }
+            .hero { min-height: 60vh; }
+            .hero h1 { font-size: 2.2rem; }
+            .countdown-container { gap: 1.5rem; }
+            .countdown-item:not(:last-child)::after { right: -1.2rem; }
+            .countdown-value { font-size: 2rem; }
+            .pricing-card.popular { transform: scale(1); }
+            .pricing-card.popular:hover { transform: scale(1) translateY(-8px); }
+            .footer-content { grid-template-columns: 1fr 1fr; }
+        }
+
+        @media (max-width: 640px) {
+            section { padding: 3rem 1rem; }
+            .hero-content { padding: 1rem; }
+            .hero-cta { flex-direction: column; width: 100%; }
+            .btn { width: 100%; justify-content: center; }
+            .countdown-item:not(:last-child)::after { display: none; }
+            .countdown-container { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+            .footer-content { grid-template-columns: 1fr; text-align: center; }
+            .social-links { justify-content: center; }
+            .newsletter { padding: 2rem 1.5rem; }
+            .newsletter-form input { min-width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">Quedadas Salseras</a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="events.html">Events</a></li>
+                <li><a href="classes.html">Classes</a></li>
+                <li><a href="artists.html">Artists</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="first-time.html">First Time?</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="login.html" class="nav-cta">Login</a></li>
+            </ul>
+            <div class="mobile-menu" onclick="toggleMenu()">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero hero-full" style="padding-top: 80px;">
+        <div class="hero-bg" style="background-image: linear-gradient(135deg, rgba(230, 57, 70, 0.4), rgba(10, 10, 10, 0.9)), url('https://dynamic-media-cdn.tripadvisor.com/media/photo-o/0a/59/66/32/thursday-night-bachata.jpg?w=1200&h=-1&s=1');"></div>
+        <div class="hero-content">
+            <div class="hero-badge">
+                <span>🔥</span> Every Sunday Only • Dublin
+            </div>
+            <h1>Salsa · Bachata · Kizomba</h1>
+            <p class="hero-subtitle">
+                The hottest Latin social dance nights in Dublin. Two venues, three styles, one amazing community. Every Sunday only. No partner needed.
+            </p>
+            <div class="hero-cta">
+                <a href="https://www.eventbrite.com/o/quedadas-salseras-sbk-34128330651" target="_blank" class="btn btn-primary btn-large">Get Tickets 🎫</a>
+                <a href="#demos" class="btn btn-outline btn-large">Watch Demos 🎬</a>
+                <a href="first-time.html" class="btn btn-outline btn-large">First Time?</a>
+            </div>
+        </div>
+        <div style="position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%); animation: bounce 2s infinite; color: var(--text-muted);">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M7 13l5 5 5-5M7 6l5 5 5-5"/>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Countdown -->
+    <div class="countdown-section">
+        <div class="countdown-container" id="countdown">
+            <div class="countdown-item">
+                <div class="countdown-value" id="days">00</div>
+                <div class="countdown-label">Days</div>
+            </div>
+            <div class="countdown-item">
+                <div class="countdown-value" id="hours">00</div>
+                <div class="countdown-label">Hours</div>
+            </div>
+            <div class="countdown-item">
+                <div class="countdown-value" id="minutes">00</div>
+                <div class="countdown-label">Minutes</div>
+            </div>
+            <div class="countdown-item">
+                <div class="countdown-value" id="seconds">00</div>
+                <div class="countdown-label">Seconds</div>
+            </div>
+        </div>
+        <p style="text-align: center; color: var(--text-muted); margin-top: 1rem; font-size: 0.9rem;">Until Sunday at 5PM 💃</p>
+    </div>
+
+    <!-- Two Venues - SUNDAY ONLY -->
+    <section>
+        <div class="section-header reveal">
+            <h2>Our Venues</h2>
+            <p>Two amazing spaces for dancing in Dublin — <strong>Every Sunday Only</strong></p>
+        </div>
+        
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
+            <div class="card reveal" style="padding: 0; overflow: hidden;">
+                <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/0a/59/66/32/thursday-night-bachata.jpg?w=1200&h=-1&s=1" alt="Lost Lane" style="width: 100%; height: 200px; object-fit: cover;">
+                <div style="padding: 2rem;">
+                    <span class="badge badge-primary" style="margin-bottom: 0.5rem; display: inline-block;">Sundays Only</span>
+                    <h3 style="margin-bottom: 0.5rem;">Lost Lane</h3>
+                    <p style="color: var(--text-muted); margin-bottom: 1rem;">1-2 Adam Court, Grafton Street, Dublin 2</p>
+                    <ul style="list-style: none; color: var(--text-muted); font-size: 0.9rem; line-height: 2;">
+                        <li>✓ Salsa Room</li>
+                        <li>✓ Bachata Room</li>
+                        <li>✓ Classes 5PM - 7PM</li>
+                        <li>✓ Social 7PM - Midnight</li>
+                        <li>✓ <strong>Every Sunday Only</strong></li>
+                    </ul>
+                    <div style="margin-top: 1.5rem;">
+                        <a href="https://www.eventbrite.com/o/quedadas-salseras-sbk-34128330651" target="_blank" class="btn btn-primary">Book Lost Lane</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card reveal" style="padding: 0; overflow: hidden;">
+                <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/0a/59/66/24/thursday-night-bachata.jpg?w=900&h=500&s=1" alt="Wigwam" style="width: 100%; height: 200px; object-fit: cover;">
+                <div style="padding: 2rem;">
+                    <span class="badge badge-primary" style="margin-bottom: 0.5rem; display: inline-block;">Sundays Only</span>
+                    <h3 style="margin-bottom: 0.5rem;">Wigwam</h3>
+                    <p style="color: var(--text-muted); margin-bottom: 1rem;">54 Middle Abbey St, North City, Dublin 1</p>
+                    <ul style="list-style: none; color: var(--text-muted); font-size: 0.9rem; line-height: 2;">
+                        <li>✓ Salsa Room</li>
+                        <li>✓ Bachata Room</li>
+                        <li>✓ Kizomba Room</li>
+                        <li>✓ <strong>Every Sunday Only</strong></li>
+                    </ul>
+                    <div style="margin-top: 1.5rem;">
+                        <a href="https://www.eventbrite.com/o/quedadas-salseras-sbk-34128330651" target="_blank" class="btn btn-primary">Book Wigwam</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Demo Videos Section -->
+    <section id="demos" class="section-dark">
+        <div>
+            <div class="section-header reveal">
+                <h2>Demo Videos</h2>
+                <p>See what we do — Salsa, Bachata & Kizomba in action</p>
+            </div>
+            
+            <div class="demo-videos">
+                <div class="demo-card reveal">
+                    <div class="video-container">
+                        <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Salsa Demo" allowfullscreen></iframe>
+                    </div>
+                    <div class="demo-info">
+                        <h4>🔥 Salsa On1 Demo</h4>
+                        <p>Watch our intermediate salsa class in action at Lost Lane. Turn patterns, styling, and musicality.</p>
+                    </div>
+                </div>
+                
+                <div class="demo-card reveal">
+                    <div class="video-container">
+                        <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Bachata Demo" allowfullscreen></iframe>
+                    </div>
+                    <div class="demo-info">
+                        <h4>💃 Bachata Sensual Demo</h4>
+                        <p>Our signature Bachata Sensual style — body waves, dips, and connection at Wigwam.</p>
+                    </div>
+                </div>
+                
+                <div class="demo-card reveal">
+                    <div class="video-container">
+                        <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Kizomba Demo" allowfullscreen></iframe>
+                    </div>
+                    <div class="demo-info">
+                        <h4>🎵 Kizomba & Urban Kiz</h4>
+                        <p>Smooth connection and musicality. The Kizomba room at Wigwam every Sunday.</p>
+                    </div>
+                </div>
+                
+                <div class="demo-card reveal">
+                    <div class="video-container">
+                        <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Social Dancing" allowfullscreen></iframe>
+                    </div>
+                    <div class="demo-info">
+                        <h4>🎉 Sunday Social Night</h4>
+                        <p>The atmosphere at Quedadas Salseras — two venues, one amazing community every Sunday.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-4 reveal">
+                <p style="color: var(--text-muted); margin-bottom: 1rem;">Want to see more? Follow us on Instagram!</p>
+                <a href="https://www.instagram.com/quedadassalseras/" target="_blank" class="btn btn-primary">@quedadassalseras 📷</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Stats -->
+    <section>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; text-align: center;">
+            <div class="reveal">
+                <div style="font-size: 3rem; font-weight: 700; color: var(--accent); font-family: 'Playfair Display', serif;">2</div>
+                <p style="color: var(--text-muted); margin-top: 0.5rem;">Venues in Dublin</p>
+            </div>
+            <div class="reveal">
+                <div style="font-size: 3rem; font-weight: 700; color: var(--accent); font-family: 'Playfair Display', serif;">3</div>
+                <p style="color: var(--text-muted); margin-top: 0.5rem;">Dance Styles</p>
+            </div>
+            <div class="reveal">
+                <div style="font-size: 3rem; font-weight: 700; color: var(--accent); font-family: 'Playfair Display', serif;">5PM</div>
+                <p style="color: var(--text-muted); margin-top: 0.5rem;">Classes Start (Sun)</p>
+            </div>
+            <div class="reveal">
+                <div style="font-size: 3rem; font-weight: 700; color: var(--accent); font-family: 'Playfair Display', serif;">€10</div>
+                <p style="color: var(--text-muted); margin-top: 0.5rem;">From Party Only</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Preview -->
+    <section class="section-dark">
+        <div>
+            <div class="section-header reveal">
+                <h2>The Vibe</h2>
+                <p>Real photos from our Sunday nights</p>
+            </div>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem;">
+                <div class="reveal" style="border-radius: 16px; overflow: hidden; aspect-ratio: 4/3;">
+                    <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/0a/59/66/32/thursday-night-bachata.jpg?w=1200&h=-1&s=1" alt="Salsa night Dublin" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s;" onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'">
+                </div>
+                <div class="reveal" style="border-radius: 16px; overflow: hidden; aspect-ratio: 4/3;">
+                    <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/0a/59/66/24/thursday-night-bachata.jpg?w=900&h=500&s=1" alt="Bachata class Dublin" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s;" onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'">
+                </div>
+                <div class="reveal" style="border-radius: 16px; overflow: hidden; aspect-ratio: 4/3;">
+                    <img src="https://res.cloudinary.com/duwjqzwgj/image/upload/DanceTrainerDublin_clnmws.webp" alt="Latin dance Dublin" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s;" onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'">
+                </div>
+            </div>
+            
+            <div class="text-center mt-4 reveal">
+                <a href="gallery.html" class="btn btn-outline">View Full Gallery →</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Preview -->
+    <section>
+        <div class="section-header reveal">
+            <h2>Choose Your Sunday Night</h2>
+            <p>Real prices - no surprises - Every Sunday Only</p>
+        </div>
+
+        <div class="pricing-grid">
+            <div class="pricing-card reveal">
+                <h3>Party Only</h3>
+                <p class="subtitle">Social dancing only</p>
+                <div class="price">€10</div>
+                <ul class="pricing-features">
+                    <li>Social dancing 7PM - Midnight</li>
+                    <li>Access to all rooms</li>
+                    <li>No partner needed</li>
+                    <li>Pay at door or online</li>
+                </ul>
+                <a href="https://www.eventbrite.com/o/quedadas-salseras-sbk-34128330651" target="_blank" class="btn btn-outline" style="width: 100%; justify-content: center;">Book Now</a>
+            </div>
+
+            <div class="pricing-card popular reveal">
+                <span class="popular-badge">Best Value</span>
+                <h3>Class + Party + Drink</h3>
+                <p class="subtitle">The full Sunday experience</p>
+                <div class="price">€15</div>
+                <ul class="pricing-features">
+                    <li>1h Salsa OR Bachata class</li>
+                    <li>Full social dancing access</li>
+                    <li>1 drink included</li>
+                    <li>All levels welcome</li>
+                    <li>Beer €3 with token</li>
+                </ul>
+                <a href="https://www.eventbrite.com/o/quedadas-salseras-sbk-34128330651" target="_blank" class="btn btn-primary" style="width: 100%; justify-content: center;">Book Now</a>
+            </div>
+
+            <div class="pricing-card reveal">
+                <h3>2 Classes + Party + Drink</h3>
+                <p class="subtitle">Maximum learning</p>
+                <div class="price">€15</div>
+                <ul class="pricing-features">
+                    <li>1h Salsa class</li>
+                    <li>1h Bachata class</li>
+                    <li>Full social dancing access</li>
+                    <li>1 drink included</li>
+                    <li>Best for beginners</li>
+                </ul>
+                <a href="https://www.eventbrite.com/o/quedadas-salseras-sbk-34128330651" target="_blank" class="btn btn-outline" style="width: 100%; justify-content: center;">Book Now</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="section-dark">
+        <div>
+            <div class="section-header reveal">
+                <h2>What Dancers Say</h2>
+                <p>Join our community of passionate dancers</p>
+            </div>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
+                <div class="card reveal">
+                    <div style="color: var(--accent); font-size: 1.5rem; margin-bottom: 1rem;">★★★★★</div>
+                    <p style="color: var(--text-muted); font-style: italic; margin-bottom: 1.5rem;">"Best salsa night in Dublin! Lost Lane is the perfect venue and the crowd is always welcoming. Sunday nights are sacred now!"</p>
+                    <div style="display: flex; align-items: center; gap: 1rem;">
+                        <div style="width: 50px; height: 50px; border-radius: 50%; background: linear-gradient(135deg, var(--primary), var(--accent)); display: flex; align-items: center; justify-content: center; font-weight: 700;">SM</div>
+                        <div>
+                            <div style="font-weight: 600;">Sarah M.</div>
+                            <div style="font-size: 0.85rem; color: var(--text-muted);">Lost Lane Regular</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card reveal">
+                    <div style="color: var(--accent); font-size: 1.5rem; margin-bottom: 1rem;">★★★★★</div>
+                    <p style="color: var(--text-muted); font-style: italic; margin-bottom: 1.5rem;">"Wigwam on Sundays is incredible! Three rooms means I can switch between Salsa, Bachata and Kizomba all night. Amazing value for €15!"</p>
+                    <div style="display: flex; align-items: center; gap: 1rem;">
+                        <div style="width: 50px; height: 50px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), var(--gold)); display: flex; align-items: center; justify-content: center; font-weight: 700;">JK</div>
+                        <div>
+                            <div style="font-weight: 600;">James K.</div>
+                            <div style="font-size: 0.85rem; color: var(--text-muted);">Wigwam Fan</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card reveal">
+                    <div style="color: var(--accent); font-size: 1.5rem; margin-bottom: 1rem;">★★★★★</div>
+                    <p style="color: var(--text-muted); font-style: italic; margin-bottom: 1.5rem;">"Came alone for my first time at Lost Lane on Sunday, left with 20 new friends. The beginner class at 5pm is perfect for nervous first-timers!"</p>
+                    <div style="display: flex; align-items: center; gap: 1rem;">
+                        <div style="width: 50px; height: 50px; border-radius: 50%; background: linear-gradient(135deg, #8338EC, var(--primary)); display: flex; align-items: center; justify-content: center; font-weight: 700;">ML</div>
+                        <div>
+                            <div style="font-weight: 600;">Maria L.</div>
+                            <div style="font-size: 0.85rem; color: var(--text-muted);">First-timer turned regular</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section>
+        <div class="newsletter reveal">
+            <div class="newsletter-content">
+                <h2 style="font-size: 2rem; margin-bottom: 1rem;">Never Miss a Sunday</h2>
+                <p style="color: var(--text-muted); max-width: 500px; margin: 0 auto;">Get notified with schedules, special guests, and exclusive offers for Quedadas Salseras nights.</p>
+                <form class="newsletter-form" onsubmit="handleSubscribe(event)">
+                    <input type="email" placeholder="Enter your email" required>
+                    <button type="submit" class="btn btn-primary">Subscribe</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <h3 class="serif">Quedadas Salseras</h3>
+                <p>The heart of Latin dance in Dublin. Every Sunday at Lost Lane & Wigwam.</p>
+                <div class="social-links">
+                    <a href="https://www.instagram.com/quedadassalseras/" target="_blank" aria-label="Instagram">📷</a>
+                    <a href="https://www.meetup.com/rumberosdublin/" target="_blank" aria-label="Meetup">👥</a>
+                    <a href="https://www.eventbrite.com/o/quedadas-salseras-sbk-34128330651" target="_blank" aria-label="Eventbrite">🎫</a>
+                </div>
+            </div>
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="events.html">Events</a></li>
+                    <li><a href="classes.html">Classes</a></li>
+                    <li><a href="login.html">Login</a></li>
+                    <li><a href="first-time.html">First Time?</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Resources</h4>
+                <ul>
+                    <li><a href="https://www.meetup.com/rumberosdublin/" target="_blank">Meetup Group</a></li>
+                    <li><a href="https://www.eventbrite.com/o/quedadas-salseras-sbk-34128330651" target="_blank">Eventbrite</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Contact</h4>
+                <ul>
+                    <li>Lost Lane: 1-2 Adam Court, D2</li>
+                    <li>Wigwam: 54 Middle Abbey St, D1</li>
+                    <li>Every Sunday, 5PM</li>
+                    <li>info@quedadassalseras.com</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 Quedadas Salseras. All rights reserved. Made with 💃 in Dublin.</p>
+        </div>
+    </footer>
+
+    <!-- Sticky CTA -->
+    <div class="sticky-cta" id="stickyCta">
+        <a href="https://www.eventbrite.com/o/quedadas-salseras-sbk-34128330651" target="_blank" class="btn btn-primary" style="animation: pulse 2s infinite;">Book Sunday 🎫</a>
+    </div>
+
+    <script>
+        // Countdown to next Sunday 5PM
+        function updateCountdown() {
+            const now = new Date();
+            const nextSunday = new Date();
+            nextSunday.setDate(now.getDate() + (7 - now.getDay()) % 7);
+            nextSunday.setHours(17, 0, 0, 0);
+            
+            if (nextSunday <= now) {
+                nextSunday.setDate(nextSunday.getDate() + 7);
+            }
+            
+            const diff = nextSunday - now;
+            
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+            
+            document.getElementById('days').textContent = String(days).padStart(2, '0');
+            document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+            document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+            document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+        }
+        
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        // Scroll Reveal
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Sticky CTA
+        const stickyCta = document.getElementById('stickyCta');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 500) {
+                stickyCta.classList.add('visible');
+            } else {
+                stickyCta.classList.remove('visible');
+            }
+        });
+
+        // Navbar background
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.style.background = 'rgba(5, 5, 5, 0.95)';
+            } else {
+                navbar.style.background = 'rgba(5, 5, 5, 0.85)';
+            }
+        });
+
+        // Mobile menu
+        function toggleMenu() {
+            const nav = document.getElementById('navLinks');
+            nav.classList.toggle('active');
+        }
+
+        // Form handling
+        function handleSubscribe(e) {
+            e.preventDefault();
+            alert('Thanks for subscribing! Check your email for confirmation.');
+            e.target.reset();
+        }
+    </script>
+</body>
+</html>

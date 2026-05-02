@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dance Classes | Quedadas Salseras</title>
+    <meta name="description" content="Salsa, Bachata and Kizomba classes for all levels in Dublin. Every Sunday at Lost Lane and Wigwam.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #E63946;
+            --primary-dark: #C1121F;
+            --accent: #F4A261;
+            --gold: #D4A574;
+            --dark: #0a0a0a;
+            --darker: #050505;
+            --card: #111111;
+            --text: #f5f5f5;
+            --text-muted: #888888;
+            --success: #2A9D8F;
+            --border: rgba(255, 255, 255, 0.05);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--darker);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, .serif {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-weight: 700;
+        }
+
+        /* NAVIGATION */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(5, 5, 5, 0.85);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo::before { content: '💃'; font-size: 1.4rem; }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--text);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a:hover, .nav-links a.active { color: var(--accent); }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+
+        .nav-cta {
+            background: var(--primary);
+            color: white !important;
+            padding: 0.6rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 600 !important;
+        }
+
+        .nav-cta::after { display: none !important; }
+
+        .mobile-menu {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            z-index: 1001;
+        }
+
+        .mobile-menu span { width: 25px; height: 2px; background: var(--text); }
+
+        /* HERO */
+        .hero {
+            min-height: 50vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            padding-top: 100px;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            background-size: cover;
+            background-position: center;
+            filter: brightness(0.4);
+        }
+
+        .hero-bg::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom, rgba(5,5,5,0.3), var(--darker));
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            padding: 2rem;
+            max-width: 900px;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, #fff 0%, var(--accent) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* BUTTONS */
+        .btn {
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+            font-size: 1rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-family: inherit;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 10px 30px rgba(230, 57, 70, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 40px rgba(230, 57, 70, 0.4);
+            background: var(--primary-dark);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--text);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        /* SECTIONS */
+        section {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-header h2 {
+            font-size: clamp(2rem, 5vw, 3rem);
+            margin-bottom: 1rem;
+            color: var(--text);
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .section-dark {
+            background: var(--dark);
+            max-width: 100%;
+            padding: 5rem 2rem;
+        }
+
+        .section-dark > div {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* CARDS */
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        }
+
+        /* LEVEL BADGES */
+        .level-badge {
+            display: inline-block;
+            padding: 0.2rem 0.8rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .level-beginner { background: rgba(42, 157, 143, 0.2); color: #2A9D8F; }
+        .level-improver { background: rgba(244, 162, 97, 0.2); color: var(--accent); }
+        .level-intermediate { background: rgba(230, 57, 70, 0.2); color: var(--primary); }
+
+        /* STYLE ICONS */
+        .style-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            margin-right: 1rem;
+        }
+
+        .style-salsa { background: rgba(230, 57, 70, 0.2); }
+        .style-bachata { background: rgba(244, 162, 97, 0.2); }
+        .style-kizomba { background: rgba(131, 56, 236, 0.2); }
+
+        /* SCHEDULE TABLE */
+        .schedule-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 2rem;
+        }
+
+        .schedule-table th, .schedule-table td {
+            padding: 1.2rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .schedule-table th {
+            color: var(--accent);
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+        }
+
+        .schedule-table td { color: var(--text); }
+        .schedule-table tr:hover td { background: rgba(230, 57, 70, 0.05); }
+
+        /* VIDEO */
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .video-item {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+
+        .video-item:hover { transform: translateY(-5px); border-color: var(--primary); }
+
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            background: #000;
+        }
+
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .video-info { padding: 1.5rem; }
+
+        /* PRICING */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .pricing-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 2.5rem;
+            position: relative;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(230, 57, 70, 0.3);
+        }
+
+        .pricing-card h3 { font-size: 1.3rem; margin-bottom: 0.5rem; color: var(--text); }
+        .pricing-card .subtitle { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.5rem; }
+
+        .pricing-card .price {
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: var(--accent);
+            margin: 1rem 0;
+            font-family: 'Playfair Display', serif;
+            line-height: 1;
+        }
+
+        .pricing-features {
+            list-style: none;
+            margin: 2rem 0;
+            flex-grow: 1;
+        }
+
+        .pricing-features li {
+            padding: 0.7rem 0;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .pricing-features li::before {
+            content: '✓';
+            color: var(--success);
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        /* TIP BOX */
+        .tip-box {
+            background: rgba(244, 162, 97, 0.1);
+            border-left: 4px solid var(--accent);
+            padding: 1.5rem;
+            border-radius: 0 12px 12px 0;
+            margin: 2rem 0;
+        }
+
+        .tip-box strong { color: var(--accent); }
+
+        /* BADGES */
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            padding: 0.3rem 0.8rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .badge-primary {
+            background: rgba(230, 57, 70, 0.1);
+            color: var(--primary);
+            border: 1px solid rgba(230, 57, 70, 0.2);
+        }
+
+        /* UTILITIES */
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s ease; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+        .text-center { text-align: center; }
+        .mt-2 { margin-top: 2rem; }
+        .mt-4 { margin-top: 4rem; }
+
+        /* FOOTER */
+        footer {
+            background: var(--darker);
+            border-top: 1px solid var(--border);
+            padding: 4rem 2rem 2rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-brand h3 { font-size: 1.8rem; color: var(--primary); margin-bottom: 1rem; font-family: 'Playfair Display', serif; }
+        .footer-brand p { color: var(--text-muted); line-height: 1.7; margin-bottom: 1.5rem; }
+
+        .footer-links h4 { color: var(--text); margin-bottom: 1.5rem; font-size: 1.1rem; }
+        .footer-links ul { list-style: none; }
+        .footer-links li { margin-bottom: 0.8rem; }
+        .footer-links a { color: var(--text-muted); text-decoration: none; transition: color 0.3s; font-size: 0.95rem; }
+        .footer-links a:hover { color: var(--accent); }
+
+        .footer-bottom {
+            border-top: 1px solid var(--border);
+            padding-top: 2rem;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .social-links { display: flex; gap: 1rem; margin-top: 1.5rem; }
+        .social-links a {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: var(--card);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text);
+            text-decoration: none;
+            transition: all 0.3s;
+            border: 1px solid var(--border);
+        }
+
+        .social-links a:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+            border-color: var(--primary);
+            color: white;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 968px) {
+            .nav-links { display: none; position: absolute; top: 100%; left: 0; right: 0; background: rgba(5, 5, 5, 0.98); flex-direction: column; padding: 2rem; gap: 1.5rem; border-top: 1px solid var(--border); }
+            .nav-links.active { display: flex; }
+            .mobile-menu { display: flex; }
+            .footer-content { grid-template-columns: 1fr 1fr; }
+            .schedule-table { display: block; overflow-x: auto; }
+        }
+
+        @media (max-width: 640px) {
+            section { padding: 3rem 1rem; }
+            .footer-content { grid-template-columns: 1fr; text-align: center; }
+            .social-links { justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">Quedadas Salseras</a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="events.html">Events</a></li>
+                <li><a href="classes.html" class="active">Classes</a></li>
+                <li><a href="artists.html">Artists</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="first-time.html">First Time?</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="login.html">Login</a></li>
+                <li><a href="https://www.eventbrite.com/o/quedadas-salseras-sbk-34128330651" target="_blank" class="nav-cta">Book Now</a></li>
+            </ul>
+            <div class="mobile-menu" onclick="toggleMenu()">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-bg" style="background-image: linear-gradient(135deg, rgba(10, 10, 10, 0.9), rgba(244, 162, 97, 0.2)), url('https://images.squarespace-cdn.com/content/v1/5421a01ce4b09b50eda1bc62/1659325080614-57PJ2MZDRJ65ED63WKRQ/Copy+of+CDC_OpenHouse2019_Studio1_IntrotoSalsa_013_May+26%2C+2019.jpg');"></div>
+        <div class="hero-content">
+            <h1>Dance Classes</h1>
+            <p class="hero-subtitle">From your first step to advanced techniques. All levels welcome every Sunday only.</p>
+        </div>
+    </section>
+
+    <!-- Level Guide -->
+    <section>
+        <div class="section-header reveal">
+            <h2>Find Your Level</h2>
+            <p>Not sure where to start? Here's our guide</p>
+        </div>
+        
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem;">
+            <div class="card reveal" style="border-top: 4px solid #2A9D8F;">
+                <div style="font-size: 2.5rem; margin-bottom: 1rem;">🌱</div>
+                <h3 style="margin-bottom: 0.5rem; color: #2A9D8F;">Absolute Beginner</h3>
+                <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 1rem;">Never danced before? Start here! No partner or experience needed. We recommend arriving at 5:30pm for the beginner class.</p>
+                <ul style="list-style: none; color: var(--text-muted); font-size: 0.9rem;">
+                    <li style="padding: 0.3rem 0;">✓ Basic steps & timing</li>
+                    <li style="padding: 0.3rem 0;">✓ Partner connection</li>
+                    <li style="padding: 0.3rem 0;">✓ Simple turns</li>
+                </ul>
+            </div>
+            
+            <div class="card reveal" style="border-top: 4px solid var(--accent);">
+                <div style="font-size: 2.5rem; margin-bottom: 1rem;">🌿</div>
+                <h3 style="margin-bottom: 0.5rem; color: var(--accent);">Improver</h3>
+                <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 1rem;">You know the basics. Time to expand your vocabulary and build confidence on the dance floor.</p>
+                <ul style="list-style: none; color: var(--text-muted); font-size: 0.9rem;">
+                    <li style="padding: 0.3rem 0;">✓ Turn patterns</li>
+                    <li style="padding: 0.3rem 0;">✓ Body movement</li>
+                    <li style="padding: 0.3rem 0;">✓ Musicality basics</li>
+                </ul>
+            </div>
+            
+            <div class="card reveal" style="border-top: 4px solid var(--primary);">
+                <div style="font-size: 2.5rem; margin-bottom: 1rem;">🌳</div>
+                <h3 style="margin-bottom: 0.5rem; color: var(--primary);">Intermediate</h3>
+                <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 1rem;">Comfortable with social dancing? Let's refine your style and add complexity.</p>
+                <ul style="list-style: none; color: var(--text-muted); font-size: 0.9rem;">
+                    <li style="padding: 0.3rem 0;">✓ Complex combinations</li>
+                    <li style="padding: 0.3rem 0;">✓ Styling & shines</li>
+                    <li style="padding: 0.3rem 0;">✓ Lead/follow technique</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Demo Videos for Classes -->
+    <section class="section-dark">
+        <div>
+            <div class="section-header reveal">
+                <h2>Class Demos</h2>
+                <p>See what you'll learn before you come</p>
+            </div>
+            
+            <div class="video-grid">
+                <div class="video-item reveal">
+                    <div class="video-wrapper">
+                        <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" allowfullscreen></iframe>
+                    </div>
+                    <div class="video-info">
+                        <h4 style="margin-bottom: 0.5rem;">Beginner Salsa Demo</h4>
+                        <p style="color: var(--text-muted); font-size: 0.9rem;">What to expect in your first Salsa class at Lost Lane.</p>
+                    </div>
+                </div>
+                
+                <div class="video-item reveal">
+                    <div class="video-wrapper">
+                        <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" allowfullscreen></iframe>
+                    </div>
+                    <div class="video-info">
+                        <h4 style="margin-bottom: 0.5rem;">Bachata Sensual Demo</h4>
+                        <p style="color: var(--text-muted); font-size: 0.9rem;">Intermediate Bachata class at Wigwam.</p>
+                    </div>
+                </div>
+                
+                <div class="video-item reveal">
+                    <div class="video-wrapper">
+                        <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" allowfullscreen></iframe>
+                    </div>
+                    <div class="video-info">
+                        <h4 style="margin-bottom: 0.5rem;">Kizomba Basics</h4>
+                        <p style="color: var(--text-muted); font-size: 0.9rem;">Introduction to Kizomba at Wigwam every Sunday.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Weekly Schedule - SUNDAY ONLY -->
+    <section>
+        <div class="section-header reveal">
+            <h2>Sunday Schedule</h2>
+            <p>Every Sunday Only — Choose your venue</p>
+        </div>
+        
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-bottom: 3rem;">
+            <div class="card reveal" style="border-top: 4px solid var(--primary);">
+                <h3 style="margin-bottom: 1rem; color: var(--primary);">📍 Lost Lane (Dublin 2)</h3>
+                <p style="color: var(--text-muted); margin-bottom: 1rem;">2 Rooms: Salsa & Bachata</p>
+                <ul style="list-style: none; color: var(--text); line-height: 2;">
+                    <li><strong>5:30 PM</strong> — Salsa Beginners (Room A)</li>
+                    <li><strong>5:30 PM</strong> — Bachata Beginners (Room B)</li>
+                    <li><strong>6:30 PM</strong> — Salsa Intermediate (Room A)</li>
+                    <li><strong>6:30 PM</strong> — Bachata Improver (Room B)</li>
+                    <li><strong>7:30 PM</strong> — Social Dancing Both Rooms</li>
+                </ul>
+            </div>
+            
+            <div class="card reveal" style="border-top: 4px solid var(--accent);">
+                <h3 style="margin-bottom: 1rem; color: var(--accent);">📍 Wigwam (Dublin 1)</h3>
+                <p style="color: var(--text-muted); margin-bottom: 1rem;">3 Rooms: Salsa, Bachata & Kizomba</p>
+                <ul style="list-style: none; color: var(--text); line-height: 2;">
+                    <li><strong>5:30 PM</strong> — Salsa Beginners</li>
+                    <li><strong>5:30 PM</strong> — Bachata Beginners</li>
+                    <li><strong>5:30 PM</strong> — Kizomba Basics</li>
+                    <li><strong>6:30 PM</strong> — Intermediate Classes</li>
+                    <li><strong>7:30 PM</strong> — Social Dancing All Rooms</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="tip-box reveal">
+            <strong>💡 Pro Tip:</strong> New to dancing? Arrive at 5:30pm for the beginner class, stay for the social, and watch the intermediate class to see what you'll learn next! Remember: <strong>Every Sunday Only!</strong>
+        </div>
+    </section>
+
+    <!-- Private Classes -->
+    <section class="section-dark">
+        <div>
+            <div class="section-header reveal">
+                <h2>Private Lessons</h2>
+                <p>Accelerate your progress with one-on-one coaching</p>
+            </div>
+            
+            <div class="pricing-grid">
+                <div class="pricing-card reveal">
+                    <h3 style="margin-bottom: 1rem;">Single Private</h3>
+                    <div class="price" style="font-size: 2.5rem; color: var(--accent); font-family: 'Playfair Display'; margin-bottom: 1rem;">€60<span style="font-size: 1rem; color: var(--text-muted);">/hour</span></div>
+                    <ul class="pricing-features">
+                        <li>1 hour private lesson</li>
+                        <li>Personalized feedback</li>
+                        <li>Video recording allowed</li>
+                        <li>Flexible scheduling (Sun only)</li>
+                    </ul>
+                    <a href="contact.html" class="btn btn-outline" style="width: 100%; justify-content: center;">Inquire</a>
+                </div>
+                
+                <div class="pricing-card reveal" style="border-color: var(--primary);">
+                    <h3 style="margin-bottom: 1rem;">Package of 5</h3>
+                    <div class="price" style="font-size: 2.5rem; color: var(--accent); font-family: 'Playfair Display'; margin-bottom: 1rem;">€250<span style="font-size: 1rem; color: var(--text-muted);">/5 hours</span></div>
+                    <ul class="pricing-features">
+                        <li>5 x 1 hour lessons</li>
+                        <li>Progress tracking</li>
+                        <li>Practice plan included</li>
+                        <li>10% discount</li>
+                    </ul>
+                    <a href="contact.html" class="btn btn-primary" style="width: 100%; justify-content: center;">Inquire</a>
+                </div>
+                
+                <div class="pricing-card reveal">
+                    <h3 style="margin-bottom: 1rem;">Wedding Choreo</h3>
+                    <div class="price" style="font-size: 2.5rem; color: var(--accent); font-family: 'Playfair Display'; margin-bottom: 1rem;">€300<span style="font-size: 1rem; color: var(--text-muted);">/package</span></div>
+                    <ul class="pricing-features">
+                        <li>Custom choreography</li>
+                        <li>3 x 1 hour sessions</li>
+                        <li>Music editing included</li>
+                        <li>Performance coaching</li>
+                    </ul>
+                    <a href="contact.html" class="btn btn-outline" style="width: 100%; justify-content: center;">Inquire</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <h3 class="serif">Quedadas Salseras</h3>
+                <p>The heart of Latin dance in Dublin.</p>
+                <div class="social-links">
+                    <a href="https://www.instagram.com/quedadassalseras/" target="_blank">📷</a>
+                    <a href="https://www.meetup.com/rumberosdublin/" target="_blank">👥</a>
+                    <a href="https://www.eventbrite.com/o/quedadas-salseras-sbk-34128330651" target="_blank">🎫</a>
+                </div>
+            </div>
+            <div class="footer-links">
+                <h4>Explore</h4>
+                <ul>
+                    <li><a href="events.html">Events</a></li>
+                    <li><a href="classes.html">Classes</a></li>
+                    <li><a href="login.html">Login</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Info</h4>
+                <ul>
+                    <li><a href="first-time.html">First Time?</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Contact</h4>
+                <ul>
+                    <li>Lost Lane & Wigwam</li>
+                    <li>Every Sunday, 5:30PM</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 Quedadas Salseras. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            document.getElementById('navLinks').classList.toggle('active');
+        }
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('active');
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
